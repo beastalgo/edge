@@ -20,9 +20,10 @@ export default function Login() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest("POST", "/api/login", { username, password });
+      const res = await apiRequest("POST", "/api/login", { username, password });
+      const data = await res.json();
       
-      if (response.success) {
+      if (data.success) {
         toast({
           title: "Login successful",
           description: "Welcome to TradenEdge.ai",
@@ -31,14 +32,14 @@ export default function Login() {
       } else {
         toast({
           title: "Login failed",
-          description: response.message || "Invalid credentials",
+          description: data.message || "Invalid credentials",
           variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Login failed",
-        description: "An error occurred. Please try again.",
+        description: "Invalid credentials",
         variant: "destructive",
       });
     } finally {
