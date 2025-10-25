@@ -40,12 +40,63 @@ export function TradingViewWidget({ symbol }: TradingViewWidgetProps) {
           locale: "en",
           toolbar_bg: "#0A0E1A",
           enable_publishing: false,
+          allow_symbol_change: true,
+          container_id: container.current.id,
+          
+          // Enable all features like real TradingView
           hide_top_toolbar: false,
           hide_legend: false,
-          save_image: false,
-          container_id: container.current.id,
+          hide_side_toolbar: false,
+          
+          // Drawing tools
+          drawings_access: { type: 'black', tools: [{ name: "Regression Trend" }] },
+          
+          // Studies/Indicators
+          studies_access: {
+            type: "black",
+            tools: [{ name: "Volume" }]
+          },
+          
+          // Enable features
+          enabled_features: [
+            "study_templates",
+            "use_localstorage_for_settings",
+            "save_chart_properties_to_local_storage",
+            "header_widget",
+            "header_symbol_search",
+            "header_resolutions",
+            "header_chart_type",
+            "header_settings",
+            "header_indicators",
+            "header_compare",
+            "header_undo_redo",
+            "header_screenshot",
+            "header_fullscreen_button",
+            "left_toolbar",
+            "control_bar",
+            "timeframes_toolbar",
+            "volume_force_overlay",
+            "create_volume_indicator_by_default"
+          ],
+          
+          // Styling
           backgroundColor: "#0A0E1A",
           gridColor: "#1F2937",
+          
+          // Additional settings for professional look
+          loading_screen: { backgroundColor: "#0A0E1A" },
+          overrides: {
+            "mainSeriesProperties.candleStyle.upColor": "#10B981",
+            "mainSeriesProperties.candleStyle.downColor": "#EF4444",
+            "mainSeriesProperties.candleStyle.drawWick": true,
+            "mainSeriesProperties.candleStyle.drawBorder": true,
+            "mainSeriesProperties.candleStyle.borderUpColor": "#10B981",
+            "mainSeriesProperties.candleStyle.borderDownColor": "#EF4444",
+            "mainSeriesProperties.candleStyle.wickUpColor": "#10B981",
+            "mainSeriesProperties.candleStyle.wickDownColor": "#EF4444",
+            "paneProperties.background": "#0A0E1A",
+            "paneProperties.backgroundType": "solid",
+          }
         });
       }
     }
