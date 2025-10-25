@@ -1,0 +1,647 @@
+# Complete Development Prompt: MRKT Edge AI Terminal Replica
+
+## Project Overview
+Build a complete, professional AI-powered financial market analysis platform called **TradenEdge.ai** - inspired by MRKT Edge AI. This is a comprehensive terminal for traders providing institutional-level market insights, real-time data, and AI-powered analysis.
+
+---
+
+## 🎨 **DESIGN SYSTEM & BRAND IDENTITY**
+
+### Color Palette
+- **Primary Dark Background**: `#0A0E1A` (deep navy/black)
+- **Secondary Dark**: `#12182B` (cards, panels)
+- **Accent Primary**: `#00C9A7` (cyan/teal - for CTAs, highlights)
+- **Accent Secondary**: `#5B8DEF` (blue - for links, secondary actions)
+- **Success Green**: `#10B981`
+- **Warning Yellow**: `#F59E0B`
+- **Danger Red**: `#EF4444`
+- **Text Primary**: `#F9FAFB` (white/off-white)
+- **Text Secondary**: `#9CA3AF` (gray for descriptions)
+- **Border/Divider**: `#1F2937` (subtle borders)
+
+### Typography
+- **Headings**: Inter or Poppins (600-700 weight)
+- **Body**: Inter (400-500 weight)
+- **Monospace** (for data/numbers): 'JetBrains Mono' or 'Fira Code'
+- **Font Sizes**:
+  - Hero: 48-56px
+  - H1: 36-42px
+  - H2: 28-32px
+  - H3: 20-24px
+  - Body: 16px
+  - Small: 14px
+  - Tiny: 12px
+
+### Design Principles
+- **Dark Mode First**: Professional trading terminal aesthetic
+- **Data Density**: Information-rich but not overwhelming
+- **Glassmorphism**: Subtle blur effects on cards (`backdrop-blur-lg`)
+- **Micro-interactions**: Smooth transitions (0.2-0.3s)
+- **Responsive Grid**: Mobile-first, responsive breakpoints
+- **Premium Feel**: Refined shadows, subtle gradients, clean spacing
+
+---
+
+## 📄 **SITE STRUCTURE & PAGES**
+
+### 1. **Landing Page** (`/`)
+
+#### Header/Navigation
+- **Logo**: "TradenEdge.ai" with subtle gradient or icon (chart/graph symbol)
+- **Nav Links**: 
+  - Features
+  - Pricing
+  - Blog
+  - Login
+  - **CTA Button**: "Access Terminal" or "Start Free Trial" (accent color, rounded, hover effect)
+- **Sticky on scroll** with subtle background blur
+
+#### Hero Section
+- **Headline**: "Your Edge in the Financial Markets. Powered by AI."
+- **Subheadline**: "AI-powered market terminal that gives traders institutional insights—from fundamentals to positioning—for the price of a coffee per day."
+- **Two CTA Buttons**:
+  - Primary: "Launch Terminal" (large, prominent)
+  - Secondary: "Watch Demo" (outlined, with play icon)
+- **Hero Visual**: 
+  - Animated dashboard preview (screenshot or mockup)
+  - Floating cards showing: "Real-time Headlines", "Economic Calendar", "AI Insights"
+  - Subtle gradient background with grid pattern
+
+#### Features Section
+**Section Title**: "Trade with Institutional Intelligence"
+
+**Feature Cards** (3-column grid on desktop, stack on mobile):
+
+1. **AI-Powered Market Analysis**
+   - Icon: Brain/AI chip
+   - "Instant AI summaries of headlines, economic data, and central bank events in plain English"
+   - Hover effect: subtle lift and border glow
+
+2. **Real-Time Economic Calendar**
+   - Icon: Calendar with clock
+   - "Advanced economic calendar with AI impact analysis, shock measurements, and multi-asset ripple effects"
+   - Show actual vs forecast vs previous data
+
+3. **Live Market Headlines**
+   - Icon: News/RSS feed
+   - "Real-time news flow with AI analysis explaining what's driving markets—without expensive Bloomberg Terminal"
+
+4. **Positioning & COT Data**
+   - Icon: Chart/positioning graph
+   - "See where hedge funds, commercial hedgers, and retail traders are positioned. Spot extremes and align with smart money"
+
+5. **Multi-Asset Coverage**
+   - Icon: Global/multiple assets
+   - "Track Forex, Commodities, Indices, Bonds, and Crypto—all from one unified dashboard"
+
+6. **Daily Bias & Volatility**
+   - Icon: Compass/target
+   - "Region-based volatility insights and daily bias levels to time your entries with confidence"
+
+#### Social Proof Section
+**Section Title**: "Trusted by Traders Worldwide"
+
+- **Testimonial Cards** (carousel or 3-column):
+  - "This AI-powered platform has been a true game-changer for my trading. Real-time insights help me make informed decisions with confidence." — **Ryan B., Canada**
+  - "The beautiful UI and comprehensive analytics make this a must-have tool for serious traders." — **Verified Trader**
+  - "Having institutional-level insights without the $20k/year price tag is incredible." — **Active Trader**
+- Include star ratings (5/5) and verified badge icons
+
+#### Comparison Section
+**"Why TradenEdge.ai vs Bloomberg Terminal?"**
+
+Table comparing:
+| Feature | Bloomberg Terminal | TradenEdge.ai |
+|---------|-------------------|---------------|
+| Price | $24,000+/year | $499/year |
+| AI-Powered Insights | ❌ | ✅ |
+| Browser-Based | ❌ | ✅ |
+| Training Required | Yes | No |
+| Trader-Focused | Corporate | Retail Traders |
+
+#### Pricing Section (Simple)
+**Single Premium Plan Card** (centered, highlighted):
+- **"Premium Plan"**
+- **$41.67/month** (billed annually)
+- **Save 17%** badge
+- Features list:
+  - ✓ Personalized AI-Powered Market Analysis
+  - ✓ Real-Time Market Sentiment
+  - ✓ Live Market Headlines & News
+  - ✓ AI-Enhanced Economic Calendar
+  - ✓ Global Market Dashboards
+  - ✓ Advanced Stock Research Tools
+  - ✓ COT Positioning Data
+  - ✓ Daily Bias Levels
+- **CTA**: "Access MRKT Now"
+
+#### Footer
+- **Logo** + tagline
+- **Links**:
+  - Product: Features, Pricing, Blog
+  - Company: About, Terms of Service, Privacy Policy, Disclaimer
+  - Support: FAQ, Contact (support@tradenedge.ai)
+- **Social Media Icons**: Twitter/X, LinkedIn, YouTube
+- **Copyright**: "© 2025 TradenEdge.ai. All rights reserved."
+
+---
+
+### 2. **Terminal Dashboard** (`/dashboard` or `/terminal`)
+
+#### Layout Structure
+**Top Navigation Bar** (fixed):
+- Logo (left)
+- Main nav items: Dashboard | Calendar | Headlines | Daily Bias | Research
+- User avatar/profile (right) with dropdown
+- Notifications icon with badge
+
+#### Main Dashboard Layout (Two-Column + Sidebar)
+
+**Left Sidebar** (collapsible, ~250px):
+- **Asset Selector**:
+  - Tabs: Forex | Commodities | Indices | Bonds | Crypto
+  - Search bar
+  - Asset list with live prices and mini sparklines
+  - Quick filters: Trending, Gainers, Losers
+
+**Center Panel** (Primary, ~60% width):
+- **Trading Chart Section**:
+  - TradingView widget (or Lightweight Charts)
+  - Timeframe selector: 1m, 5m, 15m, 1H, 4H, 1D, 1W
+  - Chart tools: Drawing tools, indicators dropdown
+  - Symbol search bar at top
+- **"Analyze Chart" Button** (below chart):
+  - Large, prominent, accent color
+  - Icon: AI/sparkle
+  - Tooltip: "AI will analyze current chart pattern, support/resistance, and provide insights"
+
+**Right Panel** (AI Analysis & Insights, ~40% width):
+- **Card Title**: "AI Market Insights"
+- **Content Sections** (tabbed or stacked):
+  1. **Chart Analysis** (when Analyze button clicked):
+     - Loading animation (pulsing AI icon)
+     - Results display:
+       - Pattern detected: "Bullish flag formation"
+       - Support/Resistance levels
+       - Sentiment: Bullish/Bearish indicator
+       - Key Levels: Entry, Stop Loss, Target
+       - Confidence score: 85%
+  
+  2. **Latest Headlines** (live feed):
+     - Timestamp
+     - Headline text
+     - AI Summary (expandable)
+     - Impact tags: 🔴 High | 🟡 Medium | 🟢 Low
+     - Related assets: USD, Gold, EUR
+  
+  3. **Market Sentiment**:
+     - Gauge/meter showing overall sentiment
+     - Risk-On / Risk-Off indicator
+     - Fear & Greed index visualization
+
+#### Dashboard Widgets (Below Main Section)
+**Grid of Cards** (2-3 columns):
+- **Economic Calendar Widget** (mini version):
+  - Next 3 upcoming events
+  - Time countdown
+  - Impact level
+  - "View Full Calendar" link
+
+- **Top Movers**:
+  - List of biggest gainers/losers
+  - % change with colored indicators
+
+- **COT Positioning Summary**:
+  - Chart showing net positions
+  - Hedge fund vs retail positioning
+
+- **Volatility Heatmap**:
+  - Regional volatility levels
+  - Color-coded: Low (green), Medium (yellow), High (red)
+
+---
+
+### 3. **Economic Calendar Page** (`/calendar`)
+
+#### Header
+- **Title**: "AI-Enhanced Economic Calendar"
+- **Subtitle**: "See actual vs forecast vs context. Know why events matter and what they mean for every asset."
+- **Filters** (horizontal pills):
+  - Impact: All | High | Medium | Low
+  - Region: All | US | EU | UK | Japan | China
+  - Category: All | Central Bank | Employment | Inflation | GDP | PMI
+  - Time: Today | This Week | This Month | Custom Range
+
+#### Calendar View Options
+- **Toggle**: List View | Calendar Grid View
+
+#### List View Layout
+**Event Cards** (each event):
+```
+┌─────────────────────────────────────────────────┐
+│ 🕐 Jan 15, 2025 | 8:30 AM EST | 🔴 HIGH IMPACT  │
+│                                                  │
+│ 📊 US Non-Farm Payrolls (NFP)                   │
+│                                                  │
+│ Actual: 250K | Forecast: 180K | Previous: 199K  │
+│                                                  │
+│ 🤖 AI INSIGHT:                                   │
+│ Stronger-than-expected jobs data strengthens    │
+│ USD and reduces odds of Fed rate cuts. Expect   │
+│ pressure on Gold and risk-sensitive currencies.  │
+│                                                  │
+│ 💹 AFFECTED ASSETS: USD↑ | Gold↓ | EUR/USD↓     │
+│                                                  │
+│ [Add to Watchlist] [Set Alert]                  │
+└─────────────────────────────────────────────────┘
+```
+
+#### AI Features
+- **Impact Prediction**: AI calculates likely market reaction
+- **Historical Context**: "Last 3 similar shocks caused USD to rally 0.8% on average"
+- **Smart Notifications**: Users can set alerts for specific event types
+
+---
+
+### 4. **Headlines Page** (`/headlines`)
+
+#### Layout
+- **Search Bar** (top): "Search headlines..."
+- **Filters** (sidebar or horizontal):
+  - Asset: All | Forex | Stocks | Commodities | Crypto
+  - Sentiment: All | Bullish | Bearish | Neutral
+  - Time: Last Hour | Today | This Week
+
+#### Headlines Feed
+**Article Cards** (infinite scroll):
+```
+┌──────────────────────────────────────────────────┐
+│ 🕐 2 minutes ago                    🔴 BREAKING  │
+│                                                   │
+│ Trump Announces New Tariffs on Chinese Imports   │
+│                                                   │
+│ 🤖 AI ANALYSIS:                                  │
+│ Escalating trade tensions likely to weaken USD   │
+│ in short term while boosting safe-haven demand   │
+│ for Gold and JPY. Watch for central bank response│
+│                                                   │
+│ 📈 MARKET IMPACT:                                │
+│ • USD → Bearish pressure expected                │
+│ • Gold → Bullish (safe haven bid)               │
+│ • S&P 500 → Risk-off sentiment                   │
+│                                                   │
+│ Source: Reuters | [Read Full Article]            │
+└──────────────────────────────────────────────────┘
+```
+
+---
+
+### 5. **Daily Bias Page** (`/daily-bias`)
+
+#### Description
+"AI-generated daily market bias with price targets, key levels, and region-specific volatility analysis"
+
+#### Layout (Grid of Asset Cards)
+**Each Asset Card**:
+```
+┌─────────────────────────────────────┐
+│ EUR/USD                              │
+│ Current: 1.0845         ↑ +0.23%    │
+├─────────────────────────────────────┤
+│ 🤖 DAILY BIAS: BULLISH               │
+│                                      │
+│ 🎯 Price Targets:                    │
+│ • Bullish Target: 1.0920            │
+│ • Resistance: 1.0880                │
+│ • Support: 1.0810                   │
+│ • Bearish Target: 1.0760            │
+│                                      │
+│ 📊 Key Drivers:                      │
+│ • ECB hawkish stance                │
+│ • Weak US data overnight            │
+│ • Risk-on sentiment                 │
+│                                      │
+│ ⚠️ Volatility: MEDIUM                │
+│ 🌍 Region Focus: European Session    │
+│                                      │
+│ Last Updated: 2 hours ago            │
+└─────────────────────────────────────┘
+```
+
+---
+
+### 6. **Research Page** (`/research`)
+
+#### Features
+- **Stock Screener**: Filter stocks by fundamentals, technicals
+- **Earnings Calendar**: Upcoming earnings with AI predictions
+- **Sector Analysis**: Performance by sector with AI commentary
+- **Correlation Matrix**: See how assets move together
+
+---
+
+## 🛠️ **TECHNICAL IMPLEMENTATION**
+
+### Tech Stack
+```
+Frontend Framework: React 18+ with Vite
+Styling: TailwindCSS 3.x
+Routing: React Router v6
+State Management: Zustand or Context API
+Charts: 
+  - TradingView Widget (free) or
+  - Lightweight Charts by TradingView
+Data Visualization: Recharts
+Icons: Lucide React
+Animations: Framer Motion
+Screenshot: html2canvas
+HTTP Client: Axios
+Date Handling: date-fns
+```
+
+### Folder Structure
+```
+/src
+  /assets
+    /images
+    /icons
+  /components
+    /common
+      - Button.jsx
+      - Card.jsx
+      - Input.jsx
+      - Badge.jsx
+      - Spinner.jsx
+      - Tooltip.jsx
+    /layout
+      - Navbar.jsx
+      - Sidebar.jsx
+      - Footer.jsx
+    /dashboard
+      - ChartPanel.jsx
+      - AnalysisPanel.jsx
+      - AssetSidebar.jsx
+      - AnalyzeButton.jsx
+    /calendar
+      - EventCard.jsx
+      - FilterBar.jsx
+    /headlines
+      - HeadlineCard.jsx
+      - HeadlineFeed.jsx
+  /pages
+    - Landing.jsx
+    - Dashboard.jsx
+    - Calendar.jsx
+    - Headlines.jsx
+    - DailyBias.jsx
+    - Research.jsx
+    - Login.jsx
+    - Pricing.jsx
+  /hooks
+    - useMarketData.js
+    - useAnalysis.js
+  /utils
+    - api.js
+    - formatting.js
+  /styles
+    - globals.css
+  - App.jsx
+  - main.jsx
+```
+
+### Key Features to Implement
+
+#### 1. **Chart Analysis Function** (Mock Implementation)
+```javascript
+const analyzeChart = async (chartScreenshot) => {
+  setIsAnalyzing(true);
+  
+  // Simulate API delay
+  await new Promise(resolve => setTimeout(resolve, 3000));
+  
+  const mockAnalysis = {
+    pattern: "Bullish Flag Formation",
+    sentiment: "Bullish",
+    confidence: 87,
+    support: [1.0810, 1.0775],
+    resistance: [1.0880, 1.0920],
+    keyLevels: {
+      entry: 1.0845,
+      stopLoss: 1.0800,
+      target: 1.0915
+    },
+    summary: "Strong bullish momentum with RSI divergence. Price respecting ascending trendline support. Breakout above 1.0880 could trigger move toward 1.0920.",
+    timestamp: new Date().toISOString()
+  };
+  
+  setAnalysis(mockAnalysis);
+  setIsAnalyzing(false);
+};
+```
+
+#### 2. **TradingView Widget Integration**
+```javascript
+import { useEffect, useRef } from 'react';
+
+function TradingViewWidget() {
+  const container = useRef();
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.type = "text/javascript";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      "autosize": true,
+      "symbol": "FX:EURUSD",
+      "interval": "D",
+      "timezone": "Etc/UTC",
+      "theme": "dark",
+      "style": "1",
+      "locale": "en",
+      "toolbar_bg": "#0A0E1A",
+      "enable_publishing": false,
+      "hide_side_toolbar": false,
+      "allow_symbol_change": true,
+      "studies": ["RSI@tv-basicstudies"]
+    });
+    
+    container.current.appendChild(script);
+  }, []);
+
+  return (
+    <div className="tradingview-widget-container" ref={container} style={{ height: "100%", width: "100%" }}>
+      <div className="tradingview-widget-container__widget" style={{ height: "calc(100% - 32px)", width: "100%" }}></div>
+    </div>
+  );
+}
+```
+
+#### 3. **Screenshot Capture**
+```javascript
+import html2canvas from 'html2canvas';
+
+const captureChart = async () => {
+  const chartElement = document.querySelector('.tradingview-widget-container');
+  
+  const canvas = await html2canvas(chartElement, {
+    backgroundColor: '#0A0E1A',
+    scale: 2,
+    logging: false
+  });
+  
+  return canvas.toDataURL('image/png');
+};
+```
+
+#### 4. **Mock Data Services**
+```javascript
+// /utils/mockData.js
+
+export const mockHeadlines = [
+  {
+    id: 1,
+    timestamp: new Date().toISOString(),
+    headline: "Fed Chair Powell Signals Potential Rate Pause",
+    source: "Reuters",
+    impact: "high",
+    sentiment: "dovish",
+    aiSummary: "Powell's comments suggest the Fed may pause rate hikes, supporting risk assets and weakening USD. Gold likely to benefit from lower rate expectations.",
+    affectedAssets: [
+      { symbol: "USD", direction: "down", impact: "high" },
+      { symbol: "Gold", direction: "up", impact: "high" },
+      { symbol: "SPX", direction: "up", impact: "medium" }
+    ]
+  },
+  // ... more headlines
+];
+
+export const mockEconomicEvents = [
+  {
+    id: 1,
+    date: "2025-01-15",
+    time: "08:30",
+    timezone: "EST",
+    country: "US",
+    event: "Non-Farm Payrolls",
+    impact: "high",
+    actual: null,
+    forecast: 180000,
+    previous: 199000,
+    aiInsight: "Expected to show labor market cooling. Weaker reading could support Fed dovish pivot and weaken USD.",
+    affectedAssets: ["USD", "Gold", "EUR/USD", "SPX"]
+  },
+  // ... more events
+];
+```
+
+---
+
+## 🎯 **UI/UX REQUIREMENTS**
+
+### Responsive Breakpoints
+- Mobile: < 640px (stack all columns)
+- Tablet: 640px - 1024px (2-column layout)
+- Desktop: > 1024px (full 3-column with sidebar)
+
+### Animations & Interactions
+- **Page Transitions**: Fade in (0.3s)
+- **Hover Effects**: 
+  - Buttons: Scale 1.02, brightness increase
+  - Cards: Lift (shadow), border glow
+- **Loading States**: Skeleton screens, pulse animations
+- **Notifications**: Toast/snackbar from top-right
+- **Chart Analysis**: Progress bar, animated AI icon
+
+### Accessibility
+- ARIA labels on all interactive elements
+- Keyboard navigation support
+- Color contrast ratios meet WCAG AA standards
+- Focus indicators visible
+- Alt text on images
+
+### Performance
+- Lazy load images
+- Code splitting by route
+- Optimize bundle size (< 500KB initial)
+- Use React.memo for expensive components
+- Debounce search inputs
+
+---
+
+## 🚀 **DEPLOYMENT & FUTURE FEATURES**
+
+### Current State (MVP)
+- ✅ Full landing page
+- ✅ Dashboard with mock data
+- ✅ TradingView chart integration
+- ✅ Mock AI analysis
+- ✅ Economic calendar with mock events
+- ✅ Headlines feed with mock data
+- ✅ Responsive design
+- ✅ Dark mode theme
+
+### Future Enhancements (Phase 2)
+- 🔄 Real API integration (Anthropic API for AI analysis)
+- 🔄 Real market data feeds
+- 🔄 User authentication & profiles
+- 🔄 Saved charts and watchlists
+- 🔄 Custom alerts and notifications
+- 🔄 Portfolio tracking
+- 🔄 Social features (share insights)
+- 🔄 Mobile native apps
+
+---
+
+## 📝 **FINAL NOTES**
+
+### Code Quality Standards
+- TypeScript (optional but recommended)
+- ESLint + Prettier configured
+- Component comments explaining logic
+- Reusable utility functions
+- Constants file for config values
+- Environment variables for API keys
+
+### Testing (Future)
+- Unit tests with Vitest
+- Component tests with React Testing Library
+- E2E tests with Playwright
+
+### Documentation
+- README with setup instructions
+- Component Storybook (optional)
+- API documentation
+- Deployment guide
+
+---
+
+## ✨ **BONUS FEATURES**
+
+### Login Page (`/login`)
+- Clean centered card
+- Email + Password fields
+- "Remember me" checkbox
+- "Forgot password?" link
+- Social login buttons (Google, Apple)
+- "Don't have an account? Sign up" link
+
+### Dark Mode Toggle
+- Sun/Moon icon in navbar
+- Smooth transition between modes
+- Persist preference in localStorage
+
+### Search Functionality
+- Global search (Cmd/Ctrl + K)
+- Search assets, headlines, events
+- Recent searches
+
+### Keyboard Shortcuts
+- `/` - Focus search
+- `Esc` - Close modals
+- Arrow keys - Navigate lists
+- `A` - Analyze chart
+
+---
+
+**This prompt provides everything needed to build a professional, feature-rich trading terminal replica that matches the quality and functionality of MRKT Edge AI. Focus on creating a premium user experience with smooth animations, clear data visualization, and intuitive navigation.**
