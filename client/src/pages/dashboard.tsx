@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, Search, TrendingUp, TrendingDown, Clock, ChevronRight, Loader2 } from "lucide-react";
+import { Sparkles, Clock, Loader2 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-layout";
 import { TradingViewWidget } from "@/components/trading-view-widget";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -13,14 +11,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Headline, Asset, ChartAnalysis, MarketSentiment } from "@shared/schema";
 
 export default function Dashboard() {
-  const [selectedAsset, setSelectedAsset] = useState("EURUSD");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<"forex" | "commodities" | "indices" | "bonds" | "crypto">("forex");
-
-  // Fetch assets
-  const { data: assets = [], isLoading: assetsLoading } = useQuery<Asset[]>({
-    queryKey: ["/api/assets", { category: selectedCategory }],
-  });
+  const [selectedAsset] = useState("EURUSD");
 
   // Fetch headlines
   const { data: headlines = [], isLoading: headlinesLoading } = useQuery<Headline[]>({
@@ -46,11 +37,6 @@ export default function Dashboard() {
     }
   });
 
-  const filteredAssets = assets.filter(asset =>
-    asset.symbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    asset.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
   const getImpactBadge = (impact: "high" | "medium" | "low") => {
     switch (impact) {
       case "high": return <Badge variant="destructive" className="text-xs">High</Badge>;
@@ -64,39 +50,8 @@ export default function Dashboard() {
       <div className="grid lg:grid-cols-[1fr_450px] gap-6 h-full">
         {/* Chart Card */}
         <Card className="p-6 flex flex-col">
-          {/* Asset Selector */}
+          {/* Asset Title */}
           <div className="mb-6">
-            <div className="flex items-center gap-4 mb-4 flex-wrap">
-              <Tabs value={selectedCategory} onValueChange={(v) => setSelectedCategory(v as any)}>
-                <TabsList>
-                  <TabsTrigger value="forex" className="text-xs" data-testid="tab-forex">Forex</TabsTrigger>
-                  <TabsTrigger value="commodities" className="text-xs" data-testid="tab-commodities">Commodities</TabsTrigger>
-                  <TabsTrigger value="indices" className="text-xs" data-testid="tab-indices">Indices</TabsTrigger>
-                  <TabsTrigger value="crypto" className="text-xs" data-testid="tab-crypto">Crypto</TabsTrigger>
-                </TabsList>
-              </Tabs>
-              
-              <div className="flex-1 max-w-sm">
-                <Select value={selectedAsset} onValueChange={setSelectedAsset}>
-                  <SelectTrigger data-testid="select-asset">
-                    <SelectValue placeholder="Select asset" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {filteredAssets.map((asset) => (
-                      <SelectItem key={asset.id} value={asset.symbol}>
-                        <div className="flex items-center justify-between gap-4 w-full">
-                          <span className="font-mono">{asset.symbol}</span>
-                          <span className={`text-xs ${asset.change >= 0 ? "text-success" : "text-destructive"}`}>
-                            {asset.change >= 0 ? "+" : ""}{asset.changePercent.toFixed(2)}%
-                          </span>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
             <div>
               <h2 className="text-2xl font-bold font-mono">{selectedAsset}</h2>
               <p className="text-sm text-muted-foreground">Live Trading Chart</p>
