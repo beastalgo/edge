@@ -50,14 +50,6 @@ export default function Dashboard() {
       <div className="grid lg:grid-cols-[1fr_450px] gap-6 h-full">
         {/* Chart Card */}
         <Card className="p-6 flex flex-col">
-          {/* Asset Title */}
-          <div className="mb-6">
-            <div>
-              <h2 className="text-2xl font-bold font-mono">{selectedAsset}</h2>
-              <p className="text-sm text-muted-foreground">Live Trading Chart</p>
-            </div>
-          </div>
-
           {/* TradingView Chart */}
           <div className="flex-1 bg-background/50 rounded-lg border border-border overflow-hidden mb-4" style={{ minHeight: "600px" }}>
             <TradingViewWidget symbol={selectedAsset} />
