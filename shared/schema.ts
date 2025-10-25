@@ -81,16 +81,16 @@ export interface Asset {
 }
 
 export interface ChartAnalysis {
-  pattern: string;
-  sentiment: Sentiment;
-  supportLevels: number[];
-  resistanceLevels: number[];
-  entryLevel: number;
-  stopLoss: number;
-  target: number;
-  confidence: number;
-  analysis: string;
-  keyLevels: string;
+  pattern?: string;
+  sentiment?: Sentiment;
+  supportLevels?: number[];
+  resistanceLevels?: number[];
+  entryLevel?: number;
+  stopLoss?: number;
+  target?: number;
+  confidence?: number;
+  analysis?: string;
+  keyLevels?: string;
 }
 
 export interface MarketSentiment {

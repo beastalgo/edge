@@ -204,8 +204,8 @@ export default function Dashboard() {
                   <div className="space-y-4" data-testid="analysis-result">
                     <div>
                       <h4 className="text-sm font-semibold mb-2">Pattern Detected</h4>
-                      <Badge variant="outline" className="mb-2">{analysis.pattern}</Badge>
-                      <p className="text-sm text-muted-foreground">{analysis.analysis}</p>
+                      <Badge variant="outline" className="mb-2">{analysis.pattern || "Unknown"}</Badge>
+                      <p className="text-sm text-muted-foreground">{analysis.analysis || "No analysis available"}</p>
                     </div>
 
                     <div>
@@ -215,7 +215,7 @@ export default function Dashboard() {
                         analysis.sentiment === "bearish" ? "bg-destructive" :
                         "bg-muted"
                       }>
-                        {analysis.sentiment.toUpperCase()}
+                        {analysis.sentiment?.toUpperCase() || "NEUTRAL"}
                       </Badge>
                     </div>
 
@@ -224,15 +224,15 @@ export default function Dashboard() {
                       <div className="space-y-2 text-sm font-mono">
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Target:</span>
-                          <span className="text-success">{analysis.target}</span>
+                          <span className="text-success">{analysis.target || "N/A"}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Entry:</span>
-                          <span>{analysis.entryLevel}</span>
+                          <span>{analysis.entryLevel || "N/A"}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-muted-foreground">Stop Loss:</span>
-                          <span className="text-destructive">{analysis.stopLoss}</span>
+                          <span className="text-destructive">{analysis.stopLoss || "N/A"}</span>
                         </div>
                       </div>
                     </div>
@@ -243,10 +243,10 @@ export default function Dashboard() {
                         <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
                           <div
                             className="h-full bg-primary transition-all"
-                            style={{ width: `${analysis.confidence}%` }}
+                            style={{ width: `${analysis.confidence || 0}%` }}
                           />
                         </div>
-                        <span className="text-sm font-mono">{analysis.confidence}%</span>
+                        <span className="text-sm font-mono">{analysis.confidence || 0}%</span>
                       </div>
                     </div>
                   </div>
